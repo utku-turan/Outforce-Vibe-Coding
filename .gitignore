@@ -212,3 +212,4 @@ outforce_logs.txt
 dist/
 build/
 *.spec
+*.txt

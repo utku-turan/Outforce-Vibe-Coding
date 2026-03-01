@@ -1,47 +1,68 @@
-# Outforce-Vibe-Coding
-A collection of tools developed by Outforce Technologies using AI-assisted vibe coding.
+# Outforce Timer
 
-## Project 01: Outforce Timer (v1.1)
-A standalone Windows desktop application for precise time-tracking and session logging.
+A professional desktop timer for Windows, built with CustomTkinter.
 
-### 🛠 Technical Specifications
-- **Core:** Python 3.12
-- **UI Framework:** `customtkinter` (High-DPI support)
-- **Persistence:** Local CSV/Semicolon-separated logging (`outforce_logs.txt`)
-- **Build Tool:** PyInstaller (Standardized for Windows 10/11)
+## Features
+- Count Up and Count Down modes
+- Quick Duration presets: `15m`, `30m`, `45m`, `60m`
+- Fine Adjust controls: `-5m`, `-1m`, `+1m`, `+5m`
+- Smart action flow: `Start -> Pause -> Continue`
+- `Stop & Log` and `Reset` session controls
+- Daily dashboard with:
+  - today-only sessions
+  - newest-first ordering
+  - zebra row styling
+  - total time aggregation
+- Stay-on-top setting
+- Windows branding support:
+  - window icon
+  - taskbar AppUserModelID
+  - dark title bar attempt (when supported)
 
-### ✨ Key Implementation Details
-- **Dynamic Masking:** Input validation for `HH:MM:SS` format.
-- **State Persistence:** Captures `start_timestamp` in memory to ensure audit integrity across pause/resume cycles.
-- **Automated Dashboarding:** Real-time filtering of local log files to display current-day sessions via a non-editable text buffer.
-- **Always-on-Top:** Toggles `wm_attributes("-topmost", True)` for continuous visibility during deep-work.
+## Tech Stack
+- Python 3.8+
+- CustomTkinter
+- Tkinter messagebox
+- `ctypes` (Windows shell/DWM integration)
+- PyInstaller (for `.exe` packaging)
 
-### 🚀 Local Development
+## Run Locally
+```powershell
+git clone https://github.com/utku-turan/Outforce-Vibe-Coding.git
+cd Outforce-Vibe-Coding
+pip install -r requirements.txt
+python timer.py
+```
 
-1. **Clone & Setup**
-   ```bash
-   git clone [https://github.com/utku-turan/Outforce-Vibe-Coding.git](https://github.com/utku-turan/Outforce-Vibe-Coding.git)
-   cd Outforce-Vibe-Coding
-   ``` 
-   
-2. **Install Dependencies**
-   ```bash
-   pip install customtkinter
-   ```
+## Build EXE
+```powershell
+python -m PyInstaller --noconfirm --clean --onefile --windowed --icon "logo.ico" --collect-all customtkinter --add-data "logo.ico;." --name "Outforce_Timer_1.1" timer.py
+```
 
-3. **Run Application**
-   ```bash
-   python timer.py
-   ```
+Build output:
+- `dist\Outforce_Timer_1.1.exe`
 
-📦 Build Instructions
-   To compile the standalone .exe with branding assets:
-   ```bash
-   python -m PyInstaller --onefile --windowed --icon "logo.ico" --collect-all customtkinter --name "Outforce_Timer_v1.1" timer.py
-   ```
+## Logging
+Session logs are written to:
+- `outforce_logs.txt`
 
+Log format:
+- `Start Timestamp; End Timestamp; Mode; Duration`
 
-⚖️ License & Credits
-- Vibe-coded by Outforce Technologies via Cursor.
-- Distributed under the MIT License.
-- © 2026 Outforce Technologies, Munich.
+Example:
+- `2026-02-27 14:00:05; 2026-02-27 14:30:05; Count Down; 00:30:00`
+
+## Project Files
+- `timer.py` - main app
+- `requirements.txt` - Python dependencies
+- `plan.md` - project implementation plan
+- `.gitignore` - release-safe ignores
+
+## Vibe Coding Note
+This app was developed with **vibe coding** for fun, using **Cursor** as the AI coding partner.
+
+- AI assistant model used: **OpenAI GPT-5.3 Codex** (in Cursor)
+- Human-led direction and iterative UI/UX refinement by Outforce team
+
+## Copyright
+Copyright (c) 2026 Outforce Tech
